@@ -379,7 +379,7 @@ async function analyzeFiredeckConfig(
     : ([DEMO_FIREBASE_PROJECT_ID, ""] as const);
   if (!firebaseProjectTuple) throw `invalid firebase project alias: ${firebaseProjectAlias}`;
 
-  const [firebaseProjectId, uniqueSuffix] = firebaseProjectTuple;
+  const [firebaseProjectId, customClientName] = firebaseProjectTuple;
 
   const clientFirebaseConfigMap = clients.reduce(
     (configs, client) => {
@@ -405,7 +405,7 @@ async function analyzeFiredeckConfig(
         };
       }
 
-      const clientEntityName = `${firebaseProjectId}-${client.name}${uniqueSuffix}`;
+      const clientEntityName = customClientName || `${firebaseProjectId}-${client.name}`;
 
       if (!fetchedFirebaseApps) {
         const remoteFirebaseAuthUser = (() => {
